@@ -1,0 +1,33 @@
+{
+    "version": "0.5.2",
+    "description": "Cross-platform Git forge notification CLI powered by ForgeCue Core",
+    "homepage": "https://github.com/KaranocaVe/forgecue",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/KaranocaVe/forgecue/releases/download/v0.5.2/forgecue-v0.5.2-x86_64-pc-windows-msvc.zip",
+            "hash": "30cae10f7e6c6c04266bfff0d42e574d3616eab8f92c80725833ff27ba577571"
+        },
+        "arm64": {
+            "url": "https://github.com/KaranocaVe/forgecue/releases/download/v0.5.2/forgecue-v0.5.2-aarch64-pc-windows-msvc.zip",
+            "hash": "a4c68d8dc3ed8aa4a38f7627258aa49811b95bf20e75f99f591c74706cda2054"
+        }
+    },
+    "bin": "forgecue.exe",
+    "checkver": {
+        "github": "https://github.com/KaranocaVe/forgecue"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/KaranocaVe/forgecue/releases/download/v$version/forgecue-v$version-x86_64-pc-windows-msvc.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/KaranocaVe/forgecue/releases/download/v$version/forgecue-v$version-aarch64-pc-windows-msvc.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/KaranocaVe/forgecue/releases/download/v$version/SHA256SUMS.txt"
+        }
+    }
+}

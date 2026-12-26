@@ -1,0 +1,59 @@
+name: Update ForgeCue Scoop Bucket
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional upstream tag (e.g. v0.6.0); defaults to latest release"
+        required: false
+        default: ""
+  schedule:
+    - cron: "37 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-forgecue-scoop
+  cancel-in-progress: false
+
+jobs:
+  update-and-verify:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ github.token }}
+          persist-credentials: true
+
+      - name: Sync Scoop manifests from upstream release
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ./scripts/update-scoop.sh "${{ inputs.tag }}"
+
+      - name: Validate JSON manifests & test forgecue-cli via Scoop
+        shell: pwsh
+        run: |
+          Get-Content bucket/forgecue.json -Raw | ConvertFrom-Json | Out-Null
+          Get-Content bucket/forgecue-cli.json -Raw | ConvertFrom-Json | Out-Null
+          if (Get-Command scoop -ErrorAction SilentlyContinue) {
+            scoop install "$PWD\bucket\forgecue-cli.json"
+            forgecue --version
+            scoop uninstall forgecue-cli
+          }
+
+      - name: Commit and push changes
+        shell: bash
+        run: |
+          if git diff --quiet && [[ -z "$(git status --porcelain)" ]]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          VER="$(python3 -c 'import json; print(json.load(open("bucket/forgecue.json"))["version"])')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bucket/forgecue.json bucket/forgecue-cli.json
+          git commit -m "chore: update ForgeCue manifests to v${VER}"
+          git push origin HEAD:main
