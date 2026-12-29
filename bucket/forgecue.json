@@ -1,16 +1,16 @@
 {
-    "version": "0.6.3",
+    "version": "0.6.4",
     "description": "Native Windows 11 Git forge notification client powered by Rust",
     "homepage": "https://github.com/KaranocaVe/forgecue",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/KaranocaVe/forgecue/releases/download/v0.6.3/ForgeCue-win-x64-Portable.zip",
-            "hash": "d7a56604516c7634c0127c8db6da008aed2adcf41f781f0201aa290394edfe90"
+            "url": "https://github.com/KaranocaVe/forgecue/releases/download/v0.6.4/ForgeCue-win-x64-Portable.zip",
+            "hash": "abd405de4b1bc6abe933bc0916ea8e1ed72089e48c04eb3b696226aba1eb5ed4"
         },
         "arm64": {
-            "url": "https://github.com/KaranocaVe/forgecue/releases/download/v0.6.3/ForgeCue-win-arm64-Portable.zip",
-            "hash": "589062d412ed8f3360e4e1cce5a568d81267ebe2a059c2048bbb69f0c2059bda"
+            "url": "https://github.com/KaranocaVe/forgecue/releases/download/v0.6.4/ForgeCue-win-arm64-Portable.zip",
+            "hash": "965844c14f46651a3a0853938f314ca54d0e06a78b9aece4651219b8ce6dbea8"
         }
     },
     "shortcuts": [
