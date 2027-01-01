@@ -1,16 +1,16 @@
 {
-    "version": "0.6.4",
+    "version": "0.6.5",
     "description": "Cross-platform Git forge notification CLI powered by ForgeCue Core",
     "homepage": "https://github.com/KaranocaVe/forgecue",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/KaranocaVe/forgecue/releases/download/v0.6.4/forgecue-v0.6.4-x86_64-pc-windows-msvc.zip",
-            "hash": "167699f06943fe964fa0771a1511d83292ed064e1a2bdc40da4a769767d222ce"
+            "url": "https://github.com/KaranocaVe/forgecue/releases/download/v0.6.5/forgecue-v0.6.5-x86_64-pc-windows-msvc.zip",
+            "hash": "5ab07e1935544577d3d757eaa12bd2ff30353d801fdf0f51e4051493bd68de76"
         },
         "arm64": {
-            "url": "https://github.com/KaranocaVe/forgecue/releases/download/v0.6.4/forgecue-v0.6.4-aarch64-pc-windows-msvc.zip",
-            "hash": "40f21a9ceed225f4fdf79a4522098f1c36c504103c425f82272948ef10bc7f4a"
+            "url": "https://github.com/KaranocaVe/forgecue/releases/download/v0.6.5/forgecue-v0.6.5-aarch64-pc-windows-msvc.zip",
+            "hash": "1e701d0173ef7af50aff0409809db68c4b3c2039120d7a197bdf232a04deb9d7"
         }
     },
     "bin": "forgecue.exe",
